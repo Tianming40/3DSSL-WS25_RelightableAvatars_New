@@ -16,18 +16,28 @@ Project for creating relightable head avatars, based on SurFhead and Neural Gaff
 ## Project Structure
 - `code/`: All source code, organized by project milestones.
   - for `surfhead_baseline` project, probably need to check the cuda path:
-```
-export CUDA_HOME=$CONDA_PREFIX
-export PATH=$CUDA_HOME/bin:$PATH
-export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+    - under `surfhead` env build
+      ```
+      mkdir -p $CONDA_PREFIX/etc/conda/activate.d
+      nano $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
+    
+      ```
+      then take
+      ```aiignore
+      #!/bin/bash
+      export CUDA_HOME=$CONDA_PREFIX
+      export PATH=$CUDA_HOME/bin:$PATH
+      export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+    
+      ```
+      then
+      `chmod +x $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
+      `
 
-pip install torch==2.0.1+cu117 torchvision==0.15.2+cu117 torchaudio==2.0.2 --extra-index-url https://download.pytorch.org/whl/cu117
 
-python -c "import torch; print(torch.version.cuda); print(torch.cuda.is_available())"
 
-pip install -r requirements.txt
 
-```
+
 - `data/`: Datasets and trained models (large files are not version-controlled).
 - `experiments/`: Experiment configurations, logs, and results.
 - `docs/`: Project documentation, meeting notes, and relevant papers.
