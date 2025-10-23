@@ -82,6 +82,7 @@ class PipelineParams(ParamGroup):
         self.detach_teeth_geometry = False
         self.amplify_teeth_grad = False
         self.detach_boundary = False
+        self.invT_Jacobian = False
         super().__init__(parser, "Pipeline Parameters")
 
 class OptimizationParams(ParamGroup):
