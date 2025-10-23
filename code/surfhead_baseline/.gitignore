@@ -160,3 +160,5 @@ dmypy.json
 
 # meta data in macOS
 .DS_Store
+
+code/surfhead_baseline/flame_model/assets/
