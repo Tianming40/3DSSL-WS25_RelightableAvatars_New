@@ -54,7 +54,24 @@ class CameraDataset(torch.utils.data.Dataset):
                 
             # breakpoint()
             if camera.mask_face is None:
-                mask_face = Image.open(camera.mask_face_path)
+                try:
+                    mask_face = Image.open(camera.mask_face_path)
+                except FileNotFoundError:
+                    try:
+                        dataset_root = os.path.dirname(camera.mask_face_path)
+                        if "../" in camera.mask_face_path:
+                            parts = camera.mask_face_path.split('/')
+                            sequence_name = parts[parts.index("..") + 1]
+                            correct_path = camera.mask_face_path.replace("../", "")
+                            dataset_parent = os.path.dirname(dataset_root)
+                            actual_path = os.path.join(dataset_parent, correct_path)
+                            mask_face = Image.open(actual_path)
+                            print(f"realPath: {actual_path}")
+                        else:
+                            raise FileNotFoundError
+                    except FileNotFoundError:
+                        print(f"no_mask {camera.mask_face_path}，use_no_mask")
+                        mask_face = Image.new('L', (camera.image_width, camera.image_height), 255)
             else:
                 mask_face = camera.mask_face
                 
