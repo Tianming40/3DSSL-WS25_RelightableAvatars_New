@@ -60,6 +60,8 @@ class ModelParams(ParamGroup):
         self.disable_flame_static_offset = False
         self.not_finetune_flame_params = False
         self.select_camera_id = -1
+        self.backface_culling_smooth = False
+        self.backface_culling_hard = False
         super().__init__(parser, "Loading Parameters", sentinel)
 
     def extract(self, args):
@@ -83,6 +85,7 @@ class PipelineParams(ParamGroup):
         self.amplify_teeth_grad = False
         self.detach_boundary = False
         self.invT_Jacobian = False
+        self.tight_pruning_threshold = 0.0
         super().__init__(parser, "Pipeline Parameters")
 
 class OptimizationParams(ParamGroup):
