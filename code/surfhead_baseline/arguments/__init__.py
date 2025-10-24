@@ -76,6 +76,7 @@ class PipelineParams(ParamGroup):
         self.depth_ratio = 0.0
         self.debug = False
         self.train_kinematic = False
+        self.train_kinematic_dist = False
         self.DTF = False
         self.rm_bg = False
         self.SGs = False
