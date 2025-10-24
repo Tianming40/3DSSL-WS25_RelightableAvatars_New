@@ -61,13 +61,13 @@ class CameraDataset(torch.utils.data.Dataset):
                         # Change folder name from binary_facer to fg_mask
                         corrected_path = camera.mask_face_path.replace("binary_facer", "fg_masks")
                         mask_face = Image.open(corrected_path)
-                        print(f"Using corrected path: {corrected_path}")
+                        # print(f"Using corrected path: {corrected_path}")
                     except FileNotFoundError:
                         try:
                             # Or change from fg_mask to binary_facer
                             corrected_path = camera.mask_face_path.replace("fg_masks", "binary_facer")
                             mask_face = Image.open(corrected_path)
-                            print(f"Using corrected path: {corrected_path}")
+                            # print(f"Using corrected path: {corrected_path}")
                         except FileNotFoundError:
                             print(f"Mask file not found: {camera.mask_face_path}, using blank mask")
                             mask_face = Image.new('L', (camera.image_width, camera.image_height), 255)
