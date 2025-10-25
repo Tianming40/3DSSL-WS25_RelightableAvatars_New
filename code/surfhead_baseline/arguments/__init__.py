@@ -87,6 +87,7 @@ class PipelineParams(ParamGroup):
         self.detach_boundary = False
         self.invT_Jacobian = False
         self.tight_pruning_threshold = 0.0
+        self.spec_only_eyeball = False
         super().__init__(parser, "Pipeline Parameters")
 
 class OptimizationParams(ParamGroup):
