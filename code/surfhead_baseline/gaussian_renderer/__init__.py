@@ -130,7 +130,11 @@ def render(viewpoint_camera, pc : Union[GaussianModel, FlameGaussianModel], pipe
         else:
            
             specular_color_full = torch.zeros_like(sh2rgb).to(sh2rgb)
-            specular_color_full[eyeball_indices] = specular_color
+            specular_color_full = torch.zeros_like(sh2rgb).to(sh2rgb)
+            if pipe.spec_only_eyeball:
+                specular_color_full[eyeball_indices] = specular_color[eyeball_indices]
+            else:
+                specular_color_full = specular_color
             colors_precomp = torch.clamp_min(sh2rgb + 0.5, 0.0) + specular_color_full
         shs = None
    
