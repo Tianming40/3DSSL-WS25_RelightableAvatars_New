@@ -349,9 +349,7 @@ def render_set(dataset, name, iteration, views, gaussians, pipeline, background,
         #                         spec_only_eyeball = pipeline.spec_only_eyeball)
         # breakpoint()
         render_bucket = render(view, gaussians, pipeline, background,
-                               iter=han_window_iter,
-                               specular_color=specular_color,
-                               spec_only_eyeball=pipeline.spec_only_eyeball)
+                               specular_color=specular_color)
             
         rendering = render_bucket["render"]
         
