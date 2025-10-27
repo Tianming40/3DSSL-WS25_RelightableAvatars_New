@@ -145,6 +145,69 @@ def LookAtPoseSampler(horizontal_mean, vertical_mean, lookat_position, horizonta
     assert(cam2world.shape[1:] == (4, 4))
     return cam2world
 
+
+def generate_circular_trajectory(views, num_frames=60, radius=2.0, elevation=0.3):
+    """Generate circular camera trajectory"""
+    cameras = []
+    FoVx = views[0].FoVx
+    FoVy = views[0].FoVy
+    image_width = views[0].image_width
+    image_height = views[0].image_height
+    projection_matrix = views[0].projection_matrix
+    lookat_position = torch.tensor([0, 0, 0], dtype=torch.float32, device='cpu')
+
+    for i in range(num_frames):
+        angle = 2 * math.pi * i / num_frames
+        yaw = angle
+        pitch = math.pi / 2 + elevation  # Look slightly downward
+
+        cam2world = LookAtPoseSampler(
+            yaw, pitch,
+            lookat_position,
+            radius=radius, batch_size=1, device='cpu'
+        )[0]
+
+        world2cam = torch.linalg.inv(cam2world).transpose(0, 1)
+        camera = DummyCamera(projection_matrix, world2cam, image_width, image_height, FoVx, FoVy)
+        camera.timestep = 0  # Fixed timestep for static avatar
+        cameras.append(camera)
+
+    return cameras
+
+
+def generate_spiral_trajectory(views, num_frames=60, radius_start=1.5, radius_end=2.5,
+                               elevation_start=-0.2, elevation_end=0.5, num_rotations=2):
+    """Generate spiral camera trajectory"""
+    cameras = []
+    FoVx = views[0].FoVx
+    FoVy = views[0].FoVy
+    image_width = views[0].image_width
+    image_height = views[0].image_height
+    projection_matrix = views[0].projection_matrix
+    lookat_position = torch.tensor([0, 0, 0], dtype=torch.float32, device='cpu')
+
+    for i in range(num_frames):
+        t = i / num_frames
+        angle = num_rotations * 2 * math.pi * t
+        radius = radius_start + (radius_end - radius_start) * t
+        elevation = elevation_start + (elevation_end - elevation_start) * t
+
+        yaw = angle
+        pitch = math.pi / 2 + elevation
+
+        cam2world = LookAtPoseSampler(
+            yaw, pitch,
+            lookat_position,
+            radius=radius, batch_size=1, device='cpu'
+        )[0]
+
+        world2cam = torch.linalg.inv(cam2world).transpose(0, 1)
+        camera = DummyCamera(projection_matrix, world2cam, image_width, image_height, FoVx, FoVy)
+        camera.timestep = 0
+        cameras.append(camera)
+
+    return cameras
+
     
 def render_set(dataset, name, iteration, views, gaussians, pipeline, background, render_mesh, extract_mesh, random_camera=0, specular= None):
     if dataset.select_camera_id != -1:
