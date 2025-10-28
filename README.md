@@ -41,5 +41,5 @@ Project for creating relightable head avatars, based on SurFhead and Neural Gaff
 - `data/`: Datasets and trained models (large files are not version-controlled).
 - `experiments/`: Experiment configurations, logs, and results.
 - `docs/`: Project documentation, meeting notes, and relevant papers.
-
+test from Tianming
 
